@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>스마트 카라이프 툴킷 - 2024 BMW i4 eDrive40</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#080d1a] text-slate-800 dark:text-slate-100 min-h-screen pb-24 transition-colors duration-200">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#0d1527]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-blue-500/20">
+          i4
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">스마트 카라이프 툴킷</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">2024 BMW i4 eDrive40 & 유틸리티</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="테마 변경">
+          <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toastMessage" class="bg-slate-900 dark:bg-blue-600 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 border border-white/10">
+      <span>알림 메시지</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 홈 & 메모/링크                        -->
+    <!-- ========================================== -->
+    <section id="tab-1" class="tab-content hidden space-y-4">
+      <!-- Quick Portals -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">빠른 포털 바로가기</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition group">
+            <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-700 shadow-sm flex items-center justify-center font-extrabold text-lg text-blue-600 group-hover:scale-105 transition">
+              G
+            </div>
+            <div>
+              <div class="font-bold text-sm text-slate-800 dark:text-slate-100">Google</div>
+              <div class="text-[11px] text-slate-400">구글 검색</div>
+            </div>
+          </a>
+          <a href="https://www.naver.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition group">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500 shadow-sm flex items-center justify-center font-extrabold text-lg text-white group-hover:scale-105 transition">
+              N
+            </div>
+            <div>
+              <div class="font-bold text-sm text-slate-800 dark:text-slate-100">NAVER</div>
+              <div class="text-[11px] text-slate-400">네이버 홈</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- To-Do & Bookmark Manager -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">할 일 & 북마크 보관함</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">차량 관리 메모, 구매 링크, 할 일을 자동 저장합니다.</p>
+          </div>
+          <span id="todoCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">0개</span>
+        </div>
+
+        <!-- Input Form -->
+        <div class="space-y-2.5 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800">
+          <input id="todoTextInput" type="text" placeholder="메모 또는 할 일 입력 (예: 에어컨 필터 교체, 세차 용품)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <div class="flex gap-2">
+            <input id="todoUrlInput" type="url" placeholder="선택: 연결할 URL (https://...)" class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button onclick="addTodoItem()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-sm transition shadow-sm whitespace-nowrap">
+              + 추가
+            </button>
+          </div>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todoListContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1"></ul>
+
+        <!-- Backup & Restore Section -->
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] text-slate-400">
+            * 할 일 목록과 BMW i4 배터리 측정 기록이 함께 백업됩니다.
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button onclick="exportAllData()" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              데이터 백업 저장
+            </button>
+            <label class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1.5 cursor-pointer transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+              백업 불러오기
+              <input type="file" id="importFileInput" accept=".json,.txt" class="hidden" onchange="importAllData(event)">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 세차 희석비 계산기                     -->
+    <!-- ========================================== -->
+    <section id="tab-2" class="tab-content hidden space-y-4">
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">🫧 세차 케미컬 희석비 계산기</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">용기 전체 용량과 희석 비율(1:N)에 맞춰 원액과 물의 투입량을 계산합니다.</p>
+        </div>
+
+        <!-- Container Volume Input -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">1. 용기 전체 용량 (ml)</label>
+          <input id="washVolume" type="number" value="1000" min="10" step="50" oninput="calcDilution()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="setWashVolume(500)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">500ml</button>
+            <button onclick="setWashVolume(1000)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1L (1,000ml)</button>
+            <button onclick="setWashVolume(1500)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1.5L</button>
+            <button onclick="setWashVolume(2000)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">2L</button>
+            <button onclick="setWashVolume(10000)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">10L (버킷)</button>
+            <button onclick="setWashVolume(15000)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">15L (버킷)</button>
+          </div>
+        </div>
+
+        <!-- Dilution Ratio Input -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">2. 희석 비율 (원액 1 : 물 N)</label>
+          <div class="flex items-center gap-2">
+            <div class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-sm text-slate-600 dark:text-slate-300">
+              원액 1 :
+            </div>
+            <input id="washRatio" type="number" value="10" min="1" step="1" oninput="calcDilution()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-bold text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="setWashRatio(5)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:5 (강력 APC)</button>
+            <button onclick="setWashRatio(10)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:10 (프리워시)</button>
+            <button onclick="setWashRatio(20)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:20</button>
+            <button onclick="setWashRatio(100)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:100</button>
+            <button onclick="setWashRatio(500)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:500 (카샴푸)</button>
+            <button onclick="setWashRatio(1000)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950 text-slate-600 dark:text-slate-300 transition">1:1000</button>
+          </div>
+        </div>
+
+        <!-- Results Box -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/50 shadow-sm">
+              <div class="text-xs font-semibold text-amber-600 dark:text-amber-400">🧪 케미컬 원액</div>
+              <div id="resChemical" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">90.9 ml</div>
+              <div id="resChemicalPct" class="text-[11px] text-slate-400 mt-0.5">전체의 9.09%</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-blue-200/70 dark:border-blue-900/50 shadow-sm">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400">💧 깨끗한 물</div>
+              <div id="resWater" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">909.1 ml</div>
+              <div id="resWaterPct" class="text-[11px] text-slate-400 mt-0.5">전체의 90.91%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-700">
+              <div id="barChemical" class="bg-amber-500 h-full transition-all duration-300" style="width: 10%;"></div>
+              <div id="barWater" class="bg-blue-500 h-full transition-all duration-300" style="width: 90%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>원액 계산식: 총용량 ÷ (1 + N)</span>
+              <span id="resFormulaText">1000ml ÷ 11 = 90.9ml</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 전기차 vs 내연기관 유지비 비교           -->
+    <!-- ========================================== -->
+    <section id="tab-3" class="tab-content hidden space-y-4">
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">⚡ 전기차 vs ⛽ 내연기관 유지비 비교</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">월간·연간 주행 거리 및 100km당 에너지 비용을 비교합니다.</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-bold text-slate-700 dark:text-slate-300">기준 주행 거리 (km)</label>
+            <div class="flex gap-1">
+              <button onclick="setCompareDist(1000)" class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800">월 1,000km</button>
+              <button onclick="setCompareDist(1500)" class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800">월 1,500km</button>
+              <button onclick="setCompareDist(20000)" class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800">연 20,000km</button>
+            </div>
+          </div>
+          <input id="cmpDistance" type="number" value="1500" min="1" step="100" oninput="calcFuelCompare()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-bold text-base">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- EV Box -->
+          <div class="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/50 space-y-2.5">
+            <div class="font-bold text-xs text-blue-700 dark:text-blue-400 flex items-center justify-between">
+              <span>⚡ 전기차 (BMW i4)</span>
+              <span id="evCostPer100Km" class="text-[11px] font-semibold">100km당 6,007원</span>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">평균 전비 (km/kWh)</label>
+              <input id="evEff" type="number" value="5.4" step="0.1" min="1" oninput="calcFuelCompare()" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">충전 단가 (원/kWh)</label>
+              <input id="evPrice" type="number" value="324.4" step="10" min="0" oninput="calcFuelCompare()" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+            </div>
+          </div>
+
+          <!-- ICE Box -->
+          <div class="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50 space-y-2.5">
+            <div class="font-bold text-xs text-rose-700 dark:text-rose-400 flex items-center justify-between">
+              <span>⛽ 내연기관차</span>
+              <span id="iceCostPer100Km" class="text-[11px] font-semibold">100km당 14,348원</span>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">평균 연비 (km/L)</label>
+              <input id="iceEff" type="number" value="11.5" step="0.5" min="1" oninput="calcFuelCompare()" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">유류 단가 (원/L)</label>
+              <input id="icePrice" type="number" value="1650" step="10" min="0" oninput="calcFuelCompare()" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-semibold text-blue-600 dark:text-blue-400">전기차 총 충전비</span>
+              <span id="resEvTotal" class="font-extrabold text-base text-slate-900 dark:text-white">90,111원</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div id="barEvCost" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 42%;"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-semibold text-rose-600 dark:text-rose-400">내연기관 총 주유비</span>
+              <span id="resIceTotal" class="font-extrabold text-base text-slate-900 dark:text-white">215,217원</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div id="barIceCost" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">기준 거리 운행 시 절감액</span>
+            <div class="text-right">
+              <div id="resSavings" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">125,106원 절약</div>
+              <div id="resSavingsRatio" class="text-[11px] text-slate-400">유류비 대비 58.1% 절감 (연간 약 150만원 절약)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: BMW i4 배터리 SOH & 주행거리 계산기      -->
+    <!-- ========================================== -->
+    <section id="tab-4" class="tab-content space-y-4">
+      <!-- Top Spec Banner -->
+      <div class="bg-gradient-to-br from-[#0e1938] via-[#102048] to-[#0b132b] text-white rounded-2xl p-4 shadow-md border border-blue-800/40 space-y-3">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-bold uppercase tracking-wider mb-1">
+              2024 BMW I4 EDRIVE40
+            </span>
+            <h2 class="text-base font-extrabold tracking-tight">배터리 실가용 용량 & SOH 분석기</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-slate-300">총 설계 용량 (Gross)</div>
+            <div class="text-sm font-extrabold text-white">83.9 kWh</div>
+            <div class="text-[10px] text-blue-300">순수 가용(Net) <span id="topNetSpecText">80.7</span> kWh</div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-200/90 leading-relaxed bg-black/25 p-3 rounded-xl border border-white/10">
+          💡 <strong>로직 업데이트 완료:</strong> 단거리 주행 시 초기 대기전력·반올림 오차로 인해 왜곡되는 <strong>'트립 역산 SOH'</strong>와 실제 남은 % 기반의 <strong>'현재 잔여 전력량 / 실주행가능거리'</strong>를 분리하여, 소모량이 적을 때도 잔여 전력량(kWh)과 주행거리가 항상 정확하게 표시됩니다.
+        </div>
+      </div>
+
+      <!-- STEP 1: 4 Required Inputs ('충전 이후' 트립 기준) -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            필수 입력 4가지 ('충전 이후' 트립 기준)
+          </h3>
+          <span class="text-[11px] text-slate-400">자동 저장됨</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <!-- ① Start SOC -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+              ① 충전 직후 잔량 (%)
+            </label>
+            <div class="relative">
+              <input id="i4SocStart" type="number" value="100" min="1" max="100" step="1" oninput="calcI4Soh()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0c1322] border border-slate-300 dark:border-slate-700 font-extrabold text-base text-blue-600 dark:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-400">%</span>
+            </div>
+            <div class="flex items-center justify-between mt-1.5">
+              <div class="flex gap-1">
+                <button onclick="setI4Value('i4SocStart', 100)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700/80 hover:bg-blue-500 hover:text-white text-[10px] font-bold transition">100%</button>
+                <button onclick="setI4Value('i4SocStart', 90)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700/80 hover:bg-blue-500 hover:text-white text-[10px] font-bold transition">90%</button>
+                <button onclick="setI4Value('i4SocStart', 80)" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700/80 hover:bg-blue-500 hover:text-white text-[10px] font-bold transition">80%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ② Current SOC -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+              ② 현재 남은 잔량 (%)
+            </label>
+            <div class="relative">
+              <input id="i4SocNow" type="number" value="89" min="0" max="100" step="1" oninput="calcI4Soh()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0c1322] border border-slate-300 dark:border-slate-700 font-extrabold text-base text-emerald-600 dark:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-400">%</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-2">
+              계기판/앱 현재 배터리 %
+            </div>
+          </div>
+
+          <!-- ③ Driven Distance -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+              ③ 충전 후 주행거리
+            </label>
+            <div class="relative">
+              <input id="i4Distance" type="number" value="34" min="0.1" step="0.1" oninput="calcI4Soh()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0c1322] border border-slate-300 dark:border-slate-700 font-extrabold text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-400">km</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1.5">
+              '충전 이후' 누적 거리
+            </div>
+          </div>
+
+          <!-- ④ Average Efficiency -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+              ④ 충전 후 평균 전비
+            </label>
+            <div class="relative">
+              <input id="i4Efficiency" type="number" value="5.8" min="1" max="15" step="0.1" oninput="calcI4Soh()" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#0c1322] border border-slate-300 dark:border-slate-700 font-extrabold text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <span class="absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400">km/kWh</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1.5">
+              '충전 이후' 표시 전비
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Capacity Selector (Prevents short-trip distortion!) -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200/80 dark:border-blue-800/60 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-blue-900 dark:text-blue-200">⚡ 잔여 전력량 & 주행거리 산출 기준 용량</span>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">단거리 역산 오차에 흔들리지 않도록 기준 배터리 용량을 고정합니다.</p>
+            </div>
+            <div class="flex items-center gap-1 bg-white dark:bg-[#0c1322] p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <button id="btnRefSpec" onclick="setRefMode('spec')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white transition">신차 80.7kWh</button>
+              <button id="btnRefCustom" onclick="setRefMode('custom')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition">내 SOH 지정</button>
+              <button id="btnRefTrip" onclick="setRefMode('trip')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition">트립 역산값</button>
+            </div>
+          </div>
+
+          <!-- Custom SOH Slider (Shown when 'custom' mode is active) -->
+          <div id="customSohBox" class="hidden pt-2 border-t border-blue-200/60 dark:border-blue-800/50 flex items-center justify-between gap-3">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+              내 차량 예상 SOH: <strong id="customSohLabel" class="text-blue-600 dark:text-blue-400">96.0% (77.5 kWh)</strong>
+            </label>
+            <input id="customSohSlider" type="range" min="80" max="100" step="0.5" value="96" oninput="calcI4Soh()" class="w-full accent-blue-600 cursor-pointer">
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SECTION A: 현재 잔여 가용 전력량 & 실주행가능거리 (정상 기준)       -->
+      <!-- ============================================================== -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>🔋 현재 잔여 전력량 & 실주행가능거리</span>
+            </h3>
+            <p id="activeRefDesc" class="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
+              기준 용량 80.7 kWh × 현재 잔량 89% 적용 (단거리 왜곡 제거됨)
+            </p>
+          </div>
+          <span id="currentSocPill" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+            잔량 89%
+          </span>
+        </div>
+
+        <!-- Highlight Cards for Current Energy & Real Range -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Remaining Usable kWh -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#172136] border border-slate-200 dark:border-slate-700/80">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">현재 잔여 가용 전력량</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="outRemKwh" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">71.8</span>
+              <span class="text-xs font-bold text-slate-400">/ <span id="outRefCapLabel">80.7</span> kWh</span>
+            </div>
+            <div id="outRemKwhFormula" class="text-[11px] text-slate-400 mt-1">
+              80.7 kWh의 89% 잔존
+            </div>
+          </div>
+
+          <!-- Real Remaining Range -->
+          <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-[#0d2826] border border-emerald-300/80 dark:border-emerald-700/70">
+            <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300">실제 잔여 주행가능거리</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="outTrueRemRange" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">약 417 km</span>
+            </div>
+            <div id="outGomDiffText" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 mt-1">
+              71.8 kWh × 5.8 km/kWh 기준
+            </div>
+          </div>
+        </div>
+
+        <!-- 100% / 80% Full Range + Used Energy Summary -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">100% 완충 시 실주행거리</div>
+              <div id="outFullRange" class="text-lg font-extrabold text-blue-600 dark:text-blue-400 mt-0.5">약 468 km</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400">80% 충전 시</div>
+              <div id="out80Range" class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-0.5">약 374 km</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">이번 주행 소모 전력</div>
+              <div id="outUsedKwhCard" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">5.86 kWh</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400">배터리 감소분</div>
+              <div id="outExpectedKwhSub" class="text-xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">11% (정상 8.88kWh)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Energy Discrepancy Diagnostic Box (Explains why 11% != 5.86 kWh) -->
+        <div id="discrepancyExplainBox" class="p-3.5 rounded-xl bg-amber-50/90 dark:bg-[#271d12] border border-amber-300 dark:border-amber-700/80 text-xs space-y-1.5">
+          <div class="font-bold text-amber-900 dark:text-amber-300 flex items-center justify-between">
+            <span>🔍 왜 배터리는 11%(8.88 kWh) 줄었는데 주행엔 5.86 kWh만 쓰였나요?</span>
+            <span id="outMissingKwhBadge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-200 font-extrabold">-3.02 kWh 편차</span>
+          </div>
+          <p class="text-[11px] text-amber-800/90 dark:text-amber-200/80 leading-relaxed">
+            완충 후 초기 주행(34km)에서는 <strong>① 출발 전 대기전력/사전 공조(블박·원격 냉난방 등) 소모분</strong>, <strong>② 100% 상단 구간의 빠른 % 하락 특성</strong>, <strong>③ 계기판 정수 반올림(예: 실제 99.4%→89.5%면 9.9% 소모)</strong>이 겹쳐 주행 외 편차가 발생합니다. 주행거리가 길어지면(40% 이상 소모) 이 초기 편차가 희석되어 사라집니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SECTION B: 트립 역산 배터리 SOH 진단 & 보정 시뮬레이터             -->
+      <!-- ============================================================== -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">📊 트립 역산 배터리 SOH 진단</h3>
+            <p class="text-[11px] text-slate-400">수식: (주행거리 ÷ 전비) ÷ 소모된 배터리 % × 100</p>
+          </div>
+          <button onclick="saveI4History()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
+            <span>💾 측정 기록 저장</span>
+          </button>
+        </div>
+
+        <!-- Warning when Delta SOC < 35% -->
+        <div id="i4LowDeltaWarning" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-700 dark:text-amber-300 text-xs flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">⚠️</span>
+          <div>
+            <strong>단거리 오차 주의 구간 (<span id="warnDeltaText">11%</span> 소모):</strong>
+            현재 소모량이 적어 아래의 단순 역산 SOH(<span id="warnRawSohText">66.0%</span>)는 실제 배터리 수명이 아닙니다. <strong>최소 40~50% 이상 소모(잔량 50% 이하)</strong>한 뒤 확인하시거나, 아래 <strong>[초기 손실/반올림 보정]</strong>을 켜서 확인해 보세요.
+          </div>
+        </div>
+
+        <!-- SOH Gradient Card -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white shadow-md space-y-3">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="text-xs text-blue-100 font-medium flex items-center gap-1">
+                <span>트립 역산 100% 가용 용량</span>
+              </div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="outEstCap" class="text-3xl font-extrabold tracking-tight">53.3</span>
+                <span class="text-sm font-semibold text-blue-200">/ <span id="outSpecCapLabel">80.7</span> kWh</span>
+              </div>
+              <div id="outCapRange" class="text-[11px] text-blue-200 mt-0.5">반올림 감안: 49.3 ~ 58.0 kWh</div>
+            </div>
+            <div class="border-l border-white/20 pl-4">
+              <div class="text-xs text-blue-100 font-medium">트립 역산 건강도 (SOH)</div>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="outSohPct" class="text-3xl font-extrabold tracking-tight">66.0%</span>
+                <span id="outSohBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/25 text-amber-100 border border-amber-300/40">단거리오차</span>
+              </div>
+              <div id="outSohRange" class="text-[11px] text-blue-200 mt-0.5">오차범위: 61.0% ~ 71.8%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1 pt-1">
+            <div class="w-full h-3 rounded-full bg-black/30 overflow-hidden p-0.5">
+              <div id="barI4Soh" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300 transition-all duration-300" style="width: 66%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-blue-100">
+              <span>소모 비율: <strong id="outDeltaSoc">11% (100%→89%)</strong></span>
+              <span>주행 소모 전력: <strong id="outUsedKwh">5.86 kWh</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional: Standby/Rounding Offset Simulator & Spec Settings -->
+        <details class="group pt-1">
+          <summary class="text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70">
+            <span>🛠️ 단거리 초기 손실(대기전력/반올림) 보정 & 상세 설정</span>
+            <span class="group-open:rotate-180 transition-transform text-slate-400">▼</span>
+          </summary>
+          <div class="mt-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-[#172136] border border-slate-200/70 dark:border-slate-700/70 space-y-4">
+            <!-- Offset Slider -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  주행 외 비주행 소모/상단 % 편차 보정 (%p)
+                </label>
+                <span id="offsetSocValText" class="text-xs font-extrabold text-blue-600 dark:text-blue-400">0.0%p (보정 안함)</span>
+              </div>
+              <p class="text-[11px] text-slate-400">
+                완충 후 주차 중 대기전력, 사전 공조, 반올림 등으로 주행 외에 깎인 %를 제외하고 순수 주행 소모 %로 SOH를 시뮬레이션합니다.
+              </p>
+              <input id="i4SocOffset" type="range" min="0" max="5" step="0.5" value="0" oninput="calcI4Soh()" class="w-full accent-blue-600 cursor-pointer">
+              <div class="flex justify-between text-[10px] text-slate-400">
+                <span>0%p (순정값 그대로)</span>
+                <button onclick="setI4Value('i4SocOffset', 3.5)" class="text-blue-500 underline font-semibold">예시: 초기 편차 3.5%p 보정해보기</button>
+                <span>5.0%p</span>
+              </div>
+            </div>
+
+            <!-- Net Spec & GOM Input -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">신차 기준 가용 용량 (Net kWh)</label>
+                <p class="text-[11px] text-slate-400">2024 i4 eDrive40 기본 80.7 kWh</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="i4NetSpec" type="number" value="80.7" step="0.1" oninput="calcI4Soh()" class="w-20 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-sm text-center">
+                <button onclick="setI4Value('i4NetSpec', 80.7)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">80.7</button>
+                <button onclick="setI4Value('i4NetSpec', 81.1)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">81.1 (LCI)</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">현재 계기판 표시 주행가능거리 (선택)</label>
+                <p class="text-[11px] text-slate-400">입력 시 실제 전비 기반 잔여 거리(417km 등)와 비교합니다.</p>
+              </div>
+              <div class="relative w-32">
+                <input id="i4GomInput" type="number" placeholder="예: 385" oninput="calcI4Soh()" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-sm">
+                <span class="absolute right-2.5 top-2 text-xs text-slate-400">km</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Saved SOH History Card -->
+      <div class="bg-white dark:bg-[#11192c] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/90 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">📋 내 i4 배터리 SOH 측정 기록</h3>
+            <p class="text-[11px] text-slate-400">충분히 주행(40% 이상 소모)한 날의 SOH를 저장해 추이를 비교하세요.</p>
+          </div>
+          <span id="i4HistoryCount" class="text-xs font-bold text-slate-400">0건</span>
+        </div>
+
+        <div id="i4HistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0b1222]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-xl mx-auto grid grid-cols-4 px-2 py-1.5">
+      <button onclick="switchTab(1)" id="nav-btn-1" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <span class="text-[11px]">홈/메모</span>
+      </button>
+
+      <button onclick="switchTab(2)" id="nav-btn-2" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+        <span class="text-[11px]">희석비</span>
+      </button>
+
+      <button onclick="switchTab(3)" id="nav-btn-3" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        <span class="text-[11px]">유지비비교</span>
+      </button>
+
+      <button onclick="switchTab(4)" id="nav-btn-4" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-600 dark:text-blue-400 font-bold transition relative">
+        <span class="absolute top-1 right-5 w-2 h-2 rounded-full bg-blue-500"></span>
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+        <span class="text-[11px]">i4 배터리</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEYS = {
+      THEME: 'carlife_theme_v2',
+      ACTIVE_TAB: 'carlife_active_tab_v2',
+      TODOS: 'carlife_todos_v1',
+      I4_INPUTS: 'carlife_i4_inputs_v2',
+      I4_HISTORY: 'carlife_i4_history_v1'
+    };
+
+    let todos = [];
+    let i4History = [];
+    let refMode = 'spec'; // 'spec' | 'custom' | 'trip'
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        localStorage.setItem(STORAGE_KEYS.THEME, 'light');
+      } else {
+        htmlEl.classList.add('dark');
+        localStorage.setItem(STORAGE_KEYS.THEME, 'dark');
+      }
+    }
+
+    function switchTab(tabIndex) {
+      for (let i = 1; i <= 4; i++) {
+        const section = document.getElementById(`tab-${i}`);
+        const btn = document.getElementById(`nav-btn-${i}`);
+        if (i === tabIndex) {
+          section.classList.remove('hidden');
+          btn.classList.remove('text-slate-400', 'dark:text-slate-500', 'font-medium');
+          btn.classList.add('text-blue-600', 'dark:text-blue-400', 'font-bold');
+        } else {
+          section.classList.add('hidden');
+          btn.classList.add('text-slate-400', 'dark:text-slate-500', 'font-medium');
+          btn.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-bold');
+        }
+      }
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, String(tabIndex));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // TAB 1: To-Do & Bookmark Logic
+    // ==========================================
+    function loadTodos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.TODOS);
+        if (raw) {
+          todos = JSON.parse(raw);
+        } else {
+          todos = [
+            { id: Date.now() - 200, text: '배터리 잔량 40% 이하일 때 SOH 측정 기록하기', url: '', done: false },
+            { id: Date.now() - 100, text: 'BMW CarData 리포트 신청 페이지', url: 'https://www.bmw.co.kr', done: false }
+          ];
+        }
+      } catch (e) {
+        todos = [];
+      }
+      renderTodos();
+    }
+
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEYS.TODOS, JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function addTodoItem() {
+      const textEl = document.getElementById('todoTextInput');
+      const urlEl = document.getElementById('todoUrlInput');
+      const text = textEl.value.trim();
+      let url = urlEl.value.trim();
+
+      if (!text) {
+        showToast('메모 또는 할 일 내용을 입력해 주세요.');
+        return;
+      }
+      if (url && !/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+
+      todos.unshift({ id: Date.now(), text, url, done: false });
+      textEl.value = '';
+      urlEl.value = '';
+      saveTodos();
+      showToast('보관함에 추가되었습니다.');
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map(item => item.id === id ? { ...item, done: !item.done } : item);
+      saveTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(item => item.id !== id);
+      saveTodos();
+      showToast('삭제되었습니다.');
+    }
+
+    function renderTodos() {
+      const container = document.getElementById('todoListContainer');
+      const badge = document.getElementById('todoCountBadge');
+      badge.textContent = `${todos.length}개`;
+
+      if (todos.length === 0) {
+        container.innerHTML = `<li class="text-center py-6 text-xs text-slate-400">저장된 할 일이나 링크가 없습니다.</li>`;
+        return;
+      }
+
+      container.innerHTML = todos.map(item => `
+        <li class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo(${item.id})" class="w-4 h-4 rounded text-blue-600 focus:ring-0 cursor-pointer">
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-medium truncate ${item.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">
+                ${escapeHtml(item.text)}
+              </div>
+              ${item.url ? `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-500 hover:underline truncate block">
+                  🔗 ${escapeHtml(item.url)}
+                </a>
+              ` : ''}
+            </div>
+          </div>
+          <button onclick="deleteTodo(${item.id})" class="p-1.5 text-slate-400 hover:text-rose-500 transition" aria-label="삭제">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function exportAllData() {
+      const data = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        todos,
+        i4History,
+        i4Inputs: JSON.parse(localStorage.getItem(STORAGE_KEYS.I4_INPUTS) || '{}')
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `bmw_i4_toolkit_backup_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('백업 파일 다운로드가 시작되었습니다.');
+    }
+
+    function importAllData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.todos)) {
+            todos = parsed.todos;
+            saveTodos();
+          }
+          if (Array.isArray(parsed.i4History)) {
+            i4History = parsed.i4History;
+            localStorage.setItem(STORAGE_KEYS.I4_HISTORY, JSON.stringify(i4History));
+            renderI4History();
+          }
+          if (parsed.i4Inputs) {
+            localStorage.setItem(STORAGE_KEYS.I4_INPUTS, JSON.stringify(parsed.i4Inputs));
+            loadI4Inputs();
+          }
+          showToast('데이터 복원이 완료되었습니다!');
+        } catch (err) {
+          showToast('올바른 백업 JSON 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==========================================
+    // TAB 2: Car Wash Dilution Calculator
+    // ==========================================
+    function setWashVolume(val) {
+      document.getElementById('washVolume').value = val;
+      calcDilution();
+    }
+
+    function setWashRatio(val) {
+      document.getElementById('washRatio').value = val;
+      calcDilution();
+    }
+
+    function calcDilution() {
+      const totalVol = parseFloat(document.getElementById('washVolume').value) || 0;
+      const ratioN = parseFloat(document.getElementById('washRatio').value) || 1;
+      if (totalVol <= 0 || ratioN <= 0) return;
+
+      const totalParts = 1 + ratioN;
+      const chemVol = totalVol / totalParts;
+      const waterVol = totalVol - chemVol;
+      const chemPct = (chemVol / totalVol) * 100;
+      const waterPct = 100 - chemPct;
+
+      document.getElementById('resChemical').textContent = `${chemVol.toFixed(1)} ml`;
+      document.getElementById('resChemicalPct').textContent = `전체의 ${chemPct.toFixed(2)}%`;
+      document.getElementById('resWater').textContent = `${waterVol.toFixed(1)} ml`;
+      document.getElementById('resWaterPct').textContent = `전체의 ${waterPct.toFixed(2)}%`;
+
+      const visualChemWidth = Math.max(4, Math.min(96, chemPct));
+      document.getElementById('barChemical').style.width = `${visualChemWidth}%`;
+      document.getElementById('barWater').style.width = `${100 - visualChemWidth}%`;
+      document.getElementById('resFormulaText').textContent = `${totalVol}ml ÷ (1 + ${ratioN}) = ${chemVol.toFixed(1)}ml`;
+    }
+
+    // ==========================================
+    // TAB 3: EV vs ICE Fuel Comparison
+    // ==========================================
+    function setCompareDist(val) {
+      document.getElementById('cmpDistance').value = val;
+      calcFuelCompare();
+    }
+
+    function calcFuelCompare() {
+      const dist = parseFloat(document.getElementById('cmpDistance').value) || 0;
+      const evEff = parseFloat(document.getElementById('evEff').value) || 1;
+      const evPrice = parseFloat(document.getElementById('evPrice').value) || 0;
+      const iceEff = parseFloat(document.getElementById('iceEff').value) || 1;
+      const icePrice = parseFloat(document.getElementById('icePrice').value) || 0;
+
+      const evTotal = (dist / evEff) * evPrice;
+      const iceTotal = (dist / iceEff) * icePrice;
+      const evPer100 = (100 / evEff) * evPrice;
+      const icePer100 = (100 / iceEff) * icePrice;
+
+      document.getElementById('evCostPer100Km').textContent = `100km당 ${Math.round(evPer100).toLocaleString()}원`;
+      document.getElementById('iceCostPer100Km').textContent = `100km당 ${Math.round(icePer100).toLocaleString()}원`;
+
+      document.getElementById('resEvTotal').textContent = `${Math.round(evTotal).toLocaleString()}원`;
+      document.getElementById('resIceTotal').textContent = `${Math.round(iceTotal).toLocaleString()}원`;
+
+      const maxCost = Math.max(evTotal, iceTotal, 1);
+      document.getElementById('barEvCost').style.width = `${(evTotal / maxCost) * 100}%`;
+      document.getElementById('barIceCost').style.width = `${(iceTotal / maxCost) * 100}%`;
+
+      const diff = iceTotal - evTotal;
+      const ratio = iceTotal > 0 ? (diff / iceTotal) * 100 : 0;
+
+      if (diff >= 0) {
+        document.getElementById('resSavings').textContent = `${Math.round(diff).toLocaleString()}원 절약`;
+        document.getElementById('resSavingsRatio').textContent = `내연기관 대비 ${ratio.toFixed(1)}% 비용 절감`;
+      } else {
+        document.getElementById('resSavings').textContent = `${Math.round(Math.abs(diff)).toLocaleString()}원 더 높음`;
+        document.getElementById('resSavingsRatio').textContent = `충전 단가 또는 전비를 확인하세요`;
+      }
+    }
+
+    // ==========================================
+    // TAB 4: BMW i4 Battery SOH & Range Calculator (UPDATED LOGIC)
+    // ==========================================
+    function setI4Value(id, val) {
+      document.getElementById(id).value = val;
+      calcI4Soh();
+    }
+
+    function setRefMode(mode) {
+      refMode = mode;
+      const modes = [
+        { key: 'spec', id: 'btnRefSpec' },
+        { key: 'custom', id: 'btnRefCustom' },
+        { key: 'trip', id: 'btnRefTrip' }
+      ];
+      modes.forEach(m => {
+        const btn = document.getElementById(m.id);
+        if (m.key === mode) {
+          btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition';
+        }
+      });
+
+      const customBox = document.getElementById('customSohBox');
+      if (mode === 'custom') {
+        customBox.classList.remove('hidden');
+      } else {
+        customBox.classList.add('hidden');
+      }
+      calcI4Soh();
+    }
+
+    function loadI4Inputs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.I4_INPUTS) || '{}');
+        if (saved.socStart !== undefined) document.getElementById('i4SocStart').value = saved.socStart;
+        if (saved.socNow !== undefined) document.getElementById('i4SocNow').value = saved.socNow;
+        if (saved.distance !== undefined) document.getElementById('i4Distance').value = saved.distance;
+        if (saved.efficiency !== undefined) document.getElementById('i4Efficiency').value = saved.efficiency;
+        if (saved.netSpec !== undefined) document.getElementById('i4NetSpec').value = saved.netSpec;
+        if (saved.gom !== undefined) document.getElementById('i4GomInput').value = saved.gom;
+        if (saved.customSoh !== undefined) document.getElementById('customSohSlider').value = saved.customSoh;
+        if (saved.refMode) setRefMode(saved.refMode);
+      } catch (e) {}
+      calcI4Soh();
+    }
+
+    function loadI4History() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.I4_HISTORY);
+        i4History = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        i4History = [];
+      }
+      renderI4History();
+    }
+
+    function calcI4Soh() {
+      const socStart = parseFloat(document.getElementById('i4SocStart').value) || 0;
+      const socNow = Math.min(100, Math.max(0, parseFloat(document.getElementById('i4SocNow').value) || 0));
+      const dist = parseFloat(document.getElementById('i4Distance').value) || 0;
+      const eff = parseFloat(document.getElementById('i4Efficiency').value) || 0;
+      const netSpec = parseFloat(document.getElementById('i4NetSpec').value) || 80.7;
+      const socOffset = parseFloat(document.getElementById('i4SocOffset').value) || 0;
+      const customSohPct = parseFloat(document.getElementById('customSohSlider').value) || 96;
+      const gomVal = parseFloat(document.getElementById('i4GomInput').value);
+
+      document.getElementById('topNetSpecText').textContent = netSpec.toFixed(1);
+      document.getElementById('btnRefSpec').textContent = `신차 ${netSpec.toFixed(1)}kWh`;
+
+      const customCapKwh = netSpec * (customSohPct / 100);
+      document.getElementById('customSohLabel').textContent = `${customSohPct.toFixed(1)}% (${customCapKwh.toFixed(1)} kWh)`;
+
+      if (socOffset > 0) {
+        document.getElementById('offsetSocValText').textContent = `-${socOffset.toFixed(1)}%p 보정 적용중`;
+      } else {
+        document.getElementById('offsetSocValText').textContent = `0.0%p (보정 안함)`;
+      }
+
+      // Save inputs
+      localStorage.setItem(STORAGE_KEYS.I4_INPUTS, JSON.stringify({
+        socStart, socNow, distance: dist, efficiency: eff, netSpec, customSoh: customSohPct, refMode, gom: isNaN(gomVal) ? '' : gomVal
+      }));
+
+      // Raw delta SOC & effective delta SOC (with optional non-driving offset)
+      const rawDeltaSoc = socStart - socNow;
+      const effectiveDeltaSoc = Math.max(1, rawDeltaSoc - socOffset);
+
+      // 1. Driving Used Energy (kWh)
+      const usedKwh = eff > 0 ? (dist / eff) : 0;
+
+      // 2. Trip-Extrapolated 100% Capacity & SOH
+      let tripEstCap = netSpec;
+      let tripSohPct = 100;
+      if (rawDeltaSoc > 0 && dist > 0 && eff > 0) {
+        tripEstCap = (usedKwh / effectiveDeltaSoc) * 100;
+        tripSohPct = (tripEstCap / netSpec) * 100;
+      }
+
+      // 3. Determine Active Reference Capacity for Section A (Remaining kWh & Real Range)
+      let activeRefCap = netSpec;
+      let refDesc = `신차 가용 용량 ${netSpec.toFixed(1)} kWh × 현재 잔량 ${socNow}% 적용 (단거리 왜곡 제거됨)`;
+      if (refMode === 'custom') {
+        activeRefCap = customCapKwh;
+        refDesc = `지정 SOH(${customSohPct.toFixed(1)}%, ${customCapKwh.toFixed(1)} kWh) × 현재 잔량 ${socNow}% 적용`;
+      } else if (refMode === 'trip') {
+        activeRefCap = tripEstCap;
+        refDesc = `트립 역산 용량(${tripEstCap.toFixed(1)} kWh) × 현재 잔량 ${socNow}% 적용`;
+      }
+
+      // 4. Calculate Section A: Current Remaining Energy & Real Range
+      const remKwh = activeRefCap * (socNow / 100);
+      const trueRemRange = eff > 0 ? (remKwh * eff) : 0;
+      const fullRange = eff > 0 ? (activeRefCap * eff) : 0;
+      const range80 = fullRange * 0.8;
+
+      // Update Section A UI
+      document.getElementById('activeRefDesc').textContent = refDesc;
+      document.getElementById('currentSocPill').textContent = `잔량 ${socNow}%`;
+      document.getElementById('outRemKwh').textContent = remKwh.toFixed(1);
+      document.getElementById('outRefCapLabel').textContent = activeRefCap.toFixed(1);
+      document.getElementById('outRemKwhFormula').textContent = `${activeRefCap.toFixed(1)} kWh의 ${socNow}% 잔존`;
+
+      document.getElementById('outTrueRemRange').textContent = `약 ${Math.round(trueRemRange)} km`;
+      if (!isNaN(gomVal) && gomVal > 0) {
+        const diffGom = Math.round(trueRemRange - gomVal);
+        const sign = diffGom >= 0 ? `+${diffGom}km 더 주행 가능` : `${diffGom}km 차이`;
+        document.getElementById('outGomDiffText').textContent = `계기판(${gomVal}km) 대비 ${sign}`;
+      } else {
+        document.getElementById('outGomDiffText').textContent = `${remKwh.toFixed(1)} kWh × 전비 ${eff} km/kWh 기준`;
+      }
+
+      document.getElementById('outFullRange').textContent = `약 ${Math.round(fullRange)} km`;
+      document.getElementById('out80Range').textContent = `약 ${Math.round(range80)} km`;
+      document.getElementById('outUsedKwhCard').textContent = `${usedKwh.toFixed(2)} kWh`;
+
+      // Expected kWh for rawDeltaSoc based on activeRefCap
+      const expectedUsedKwh = activeRefCap * (Math.max(0, rawDeltaSoc) / 100);
+      const discrepancyKwh = usedKwh - expectedUsedKwh;
+      document.getElementById('outExpectedKwhSub').textContent = `${Math.max(0, rawDeltaSoc)}% (정상 ${expectedUsedKwh.toFixed(2)}kWh)`;
+
+      const explainBox = document.getElementById('discrepancyExplainBox');
+      if (rawDeltaSoc > 0 && Math.abs(discrepancyKwh) >= 0.8) {
+        explainBox.classList.remove('hidden');
+        const signStr = discrepancyKwh >= 0 ? `+${discrepancyKwh.toFixed(2)}` : `${discrepancyKwh.toFixed(2)}`;
+        document.getElementById('outMissingKwhBadge').textContent = `${signStr} kWh 편차`;
+      } else {
+        explainBox.classList.add('hidden');
+      }
+
+      // 5. Update Section B (Trip SOH Extrapolation)
+      const warnBox = document.getElementById('i4LowDeltaWarning');
+      if (rawDeltaSoc <= 0 || dist <= 0 || eff <= 0) {
+        document.getElementById('outEstCap').textContent = '-';
+        document.getElementById('outSohPct').textContent = '-';
+        warnBox.classList.add('hidden');
+        return;
+      }
+
+      if (rawDeltaSoc < 35) {
+        warnBox.classList.remove('hidden');
+        document.getElementById('warnDeltaText').textContent = `${rawDeltaSoc.toFixed(0)}%`;
+        document.getElementById('warnRawSohText').textContent = `${tripSohPct.toFixed(1)}%`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      const minUsedKwh = dist / (eff + 0.05);
+      const maxUsedKwh = dist / Math.max(0.5, eff - 0.05);
+      const minEstCap = (minUsedKwh / (effectiveDeltaSoc + 0.8)) * 100;
+      const maxEstCap = (maxUsedKwh / Math.max(1, effectiveDeltaSoc - 0.8)) * 100;
+      const minSoh = (minEstCap / netSpec) * 100;
+      const maxSoh = (maxEstCap / netSpec) * 100;
+
+      document.getElementById('outSpecCapLabel').textContent = netSpec.toFixed(1);
+      document.getElementById('outEstCap').textContent = tripEstCap.toFixed(1);
+      document.getElementById('outCapRange').textContent = `반올림 감안: ${minEstCap.toFixed(1)} ~ ${maxEstCap.toFixed(1)} kWh`;
+      document.getElementById('outSohPct').textContent = `${tripSohPct.toFixed(1)}%`;
+      document.getElementById('outSohRange').textContent = `오차범위: ${minSoh.toFixed(1)}% ~ ${maxSoh.toFixed(1)}%`;
+
+      const badge = document.getElementById('outSohBadge');
+      if (rawDeltaSoc < 35 && socOffset === 0) {
+        badge.textContent = '단거리오차';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/25 text-amber-100 border border-amber-300/40';
+      } else if (tripSohPct >= 95) {
+        badge.textContent = '최상';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/25 text-emerald-100 border border-emerald-300/40';
+      } else if (tripSohPct >= 90) {
+        badge.textContent = '양호';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-400/25 text-blue-100 border border-blue-300/40';
+      } else {
+        badge.textContent = '점검권장';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-400/25 text-rose-100 border border-rose-300/40';
+      }
+
+      document.getElementById('barI4Soh').style.width = `${Math.min(100, Math.max(10, tripSohPct))}%`;
+      if (socOffset > 0) {
+        document.getElementById('outDeltaSoc').textContent = `순수주행 ${effectiveDeltaSoc.toFixed(1)}% (표시 ${rawDeltaSoc}% - 보정 ${socOffset}%)`;
+      } else {
+        document.getElementById('outDeltaSoc').textContent = `${rawDeltaSoc.toFixed(0)}% (${socStart}%→${socNow}%)`;
+      }
+      document.getElementById('outUsedKwh').textContent = `${usedKwh.toFixed(2)} kWh`;
+    }
+
+    function saveI4History() {
+      const socStart = parseFloat(document.getElementById('i4SocStart').value) || 0;
+      const socNow = parseFloat(document.getElementById('i4SocNow').value) || 0;
+      const dist = parseFloat(document.getElementById('i4Distance').value) || 0;
+      const eff = parseFloat(document.getElementById('i4Efficiency').value) || 0;
+      const netSpec = parseFloat(document.getElementById('i4NetSpec').value) || 80.7;
+      const socOffset = parseFloat(document.getElementById('i4SocOffset').value) || 0;
+
+      const rawDeltaSoc = socStart - socNow;
+      if (rawDeltaSoc <= 0 || dist <= 0 || eff <= 0) {
+        showToast('입력값을 먼저 확인해 주세요.');
+        return;
+      }
+
+      const effectiveDeltaSoc = Math.max(1, rawDeltaSoc - socOffset);
+      const usedKwh = dist / eff;
+      const estCap = (usedKwh / effectiveDeltaSoc) * 100;
+      const sohPct = (estCap / netSpec) * 100;
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+      i4History.unshift({
+        id: Date.now(),
+        date: dateStr,
+        socStart,
+        socNow,
+        dist,
+        eff,
+        estCap: estCap.toFixed(1),
+        soh: sohPct.toFixed(1)
+      });
+
+      localStorage.setItem(STORAGE_KEYS.I4_HISTORY, JSON.stringify(i4History));
+      renderI4History();
+      showToast('배터리 측정 기록이 저장되었습니다.');
+    }
+
+    function deleteI4History(id) {
+      i4History = i4History.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEYS.I4_HISTORY, JSON.stringify(i4History));
+      renderI4History();
+      showToast('기록이 삭제되었습니다.');
+    }
+
+    function renderI4History() {
+      const list = document.getElementById('i4HistoryList');
+      const countEl = document.getElementById('i4HistoryCount');
+      countEl.textContent = `${i4History.length}건`;
+
+      if (i4History.length === 0) {
+        list.innerHTML = `<div class="text-center py-5 text-xs text-slate-400">저장된 측정 기록이 없습니다. 상단의 [측정 기록 저장]을 눌러 기록해 보세요.</div>`;
+        return;
+      }
+
+      list.innerHTML = i4History.map(item => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">SOH ${item.soh}% (${item.estCap} kWh)</span>
+              <span class="text-[11px] text-slate-400">${item.date}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              배터리 ${item.socStart}%→${item.socNow}% (${item.socStart - item.socNow}% 소모) · ${item.dist}km · ${item.eff}km/kWh
+            </div>
+          </div>
+          <button onclick="deleteI4History(${item.id})" class="p-1.5 text-slate-400 hover:text-rose-500 transition" aria-label="기록 삭제">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.onload = function() {
+      initTheme();
+      loadTodos();
+      calcDilution();
+      calcFuelCompare();
+      loadI4Inputs();
+      loadI4History();
+
+      const savedTab = parseInt(localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB), 10);
+      switchTab(savedTab >= 1 && savedTab <= 4 ? savedTab : 4);
+    };
+  </script>
+</body>
+</html>
